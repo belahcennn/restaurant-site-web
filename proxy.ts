@@ -8,11 +8,19 @@ export function proxy(request: NextRequest) {
     "admin_session"
   )?.value;
 
-  // Protéger toutes les pages Admin
-  // sauf la page de connexion
+
+  // Pages accessibles sans connexion
+  const publicAdminPages = [
+    "/admin/login",
+    "/admin/register",
+    "/admin/setup",
+  ];
+
+
+  // Protéger les autres pages Admin
   if (
     pathname.startsWith("/admin") &&
-    pathname !== "/admin/login"
+    !publicAdminPages.includes(pathname)
   ) {
     if (!adminSession) {
       return NextResponse.redirect(
@@ -24,8 +32,10 @@ export function proxy(request: NextRequest) {
     }
   }
 
+
   return NextResponse.next();
 }
+
 
 export const config = {
   matcher: [

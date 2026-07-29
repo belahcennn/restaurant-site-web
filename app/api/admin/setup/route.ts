@@ -106,20 +106,18 @@ export async function POST(
       },
     });
 
-  } catch (error) {
-    console.error(
-      "Erreur création premier Admin :",
-      error
-    );
+  } catch (error: any) {
+  console.error(
+    "Erreur création premier Admin :",
+    error
+  );
 
-    return NextResponse.json(
-      {
-        error:
-          "Erreur serveur.",
-      },
-      {
-        status: 500,
-      }
-    );
-  }
+  return NextResponse.json(
+    {
+      error: error.message,
+    },
+    {
+      status: 500,
+    }
+  );
 }
